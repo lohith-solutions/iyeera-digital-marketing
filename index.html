@@ -68,3 +68,48 @@ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAn
 </script></body></html>
 <style>.wrap{background:#fff6ea}.creative{background:linear-gradient(150deg,#fff1dc,#ffc98f)}html.js .rv{opacity:.15}html.js .rv.in{opacity:1}@media(max-width:900px){.stage{position:sticky;top:58px;z-index:6}.phonewrap{position:static;background:rgba(255,246,234,.94);border-bottom:1px solid #f3ddc2}.phone{height:50vh;min-height:400px}section{scroll-margin-top:60vh}}</style>
 <script>const t=document.querySelector('table');if(t)t.innerHTML='<tr><th>Plan</th><th>Estimated reach</th><th>Estimated leads</th><th>Possible admissions</th></tr><tr><td>Starter</td><td>30,000–60,000</td><td>60–120</td><td>15–35</td></tr><tr><td>Growth</td><td>60,000–1,20,000</td><td>130–260</td><td>35–70</td></tr><tr><td>Scale</td><td>1,10,000–2,20,000</td><td>240–480</td><td>65–130</td></tr>';document.querySelectorAll('.bar-row label span:last-child').forEach((e,i)=>e.textContent=['60–120 leads','130–260 leads','240–480 leads'][i]);</script>
+<style id="phone-alignment-fix">
+:root{--p:0;--tilt:0deg}
+.wrap{grid-template-columns:minmax(0,1fr) minmax(330px,400px);max-width:1440px;margin:0 auto}
+.story{min-width:0;padding:0 2vw 0 5vw}.stage{min-width:0}
+.phonewrap{top:84px;height:calc(100vh - 96px);justify-content:flex-end;padding-right:3vw;perspective:1200px}
+.phone{position:relative;width:min(302px,calc(100% - 10px),calc((100vh - 190px)*9/19.5));height:auto;aspect-ratio:9/19.5;flex:none;padding:9px;border-radius:48px;background:linear-gradient(145deg,#ece5da,#8f8a82 35%,#d8d2c8 60%,#6f6a63);box-shadow:0 34px 70px rgba(60,40,20,.35),inset 0 0 0 2px rgba(255,255,255,.45);transform:rotateY(calc(-7deg + var(--p)*14deg + var(--tilt))) rotate(calc(-1.2deg + var(--p)*2.4deg)) translateY(calc((.5 - var(--p))*18px));will-change:transform}
+.phone::before{content:"";position:absolute;right:-3px;top:25%;width:3px;height:84px;border-radius:3px;background:#77716a}
+.phone::after{content:"";position:absolute;left:-3px;top:22%;width:3px;height:118px;border-radius:3px;background:#77716a}
+.screen{border-radius:40px}.notch{top:20px;width:88px;height:24px;border-radius:14px;background:#050505;z-index:3}
+.view{padding:56px 16px 44px}
+.feed{transform:translateY(calc(var(--p)*-34px))}
+.creative{background-size:180% 180%;background-position:calc(var(--p)*100%) 50%}
+.radius{transform:translate(-50%,-50%) scale(calc(.82 + var(--p)*.36))}
+.pin{margin-top:calc((.5 - var(--p))*10px)}
+.dots i{cursor:pointer}
+@media(max-width:900px){
+header{padding:12px 16px}.logo{font-size:22px}header div{font-size:11px!important;text-align:right}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(116px,33vw,148px);gap:6px;padding-right:8px}
+.story{order:0;padding:0 2px 0 16px;min-width:0}
+.stage{order:0;position:sticky;top:64px;align-self:start;z-index:5;background:none}
+.phonewrap{position:static;height:auto;justify-content:flex-end;padding:8px 0 0}
+.phone{width:100%;padding:5px;border-radius:28px;box-shadow:0 18px 38px rgba(60,40,20,.32),inset 0 0 0 1px rgba(255,255,255,.45)}
+.screen{border-radius:23px}.notch{top:11px;width:42px;height:12px}
+.view{padding:30px 8px 24px}.status{font-size:8px}.adhead{gap:5px;margin-top:8px}.avatar{width:22px;height:22px;font-size:10px}.adhead b{font-size:10px}.adhead small{font-size:8px}
+.creative{margin:8px -8px 0;padding:16px 10px;min-height:42%}.creative small{font-size:7px}.creative h3{font-size:19px;margin:8px 0}.pill{font-size:8px;padding:4px 6px}
+.cta{font-size:10px;padding:8px 4px;margin-top:8px}.reactions{font-size:9px;padding-top:8px}
+.map{height:52%;margin-top:8px}.centre{width:28px;height:28px}.pin{font-size:16px}
+.row{padding:7px 8px;font-size:9px;margin-top:6px}.row b{font-size:10px}
+.view h3.title{font-size:17px;margin:8px 0}.plan{padding:9px;margin-top:7px}.plan b{font-size:11px}.plan .price{font-size:19px}.plan small{font-size:8px}
+.chat{min-height:0;margin-top:8px}.bubble{font-size:10px;padding:8px 9px;max-width:92%}
+.dots{margin-top:8px}.dots i{width:6px;height:6px}
+section{min-height:82vh;padding:34px 0}h1{font-size:36px}h2{font-size:31px}p{font-size:16px}.eyebrow{font-size:10px}
+.grid{grid-template-columns:1fr}.card{padding:16px}.big{font-size:42px}
+table{font-size:11px}th,td{padding:8px 6px;overflow-wrap:anywhere}footer{padding:28px 16px}
+}
+@media(prefers-reduced-motion:reduce){.phone,.feed{transform:none}}
+</style>
+<script>
+(()=>{const r=document.documentElement,dots=[...document.querySelectorAll('.dots i')],secs=[...document.querySelectorAll('section')];let target=0,cur=0;
+const measure=()=>{const max=document.documentElement.scrollHeight-innerHeight;target=max>0?Math.min(1,Math.max(0,scrollY/max)):0};
+addEventListener('scroll',measure,{passive:true});addEventListener('resize',measure);measure();
+(function tick(){cur+=(target-cur)*.08;r.style.setProperty('--p',cur.toFixed(4));requestAnimationFrame(tick)})();
+if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>r.style.setProperty('--tilt',(((e.clientX/innerWidth)-.5)*6).toFixed(2)+'deg'),{passive:true});
+dots.forEach((d,i)=>{d.title='Go to section '+(i+1);d.addEventListener('click',()=>secs[i]&&secs[i].scrollIntoView({behavior:'smooth'}))});})();
+</script>
