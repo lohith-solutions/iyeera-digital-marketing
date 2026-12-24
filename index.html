@@ -113,3 +113,9 @@ addEventListener('scroll',measure,{passive:true});addEventListener('resize',meas
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>r.style.setProperty('--tilt',(((e.clientX/innerWidth)-.5)*6).toFixed(2)+'deg'),{passive:true});
 dots.forEach((d,i)=>{d.title='Go to section '+(i+1);d.addEventListener('click',()=>secs[i]&&secs[i].scrollIntoView({behavior:'smooth'}))});})();
 </script>
+<style id="phone-screen-fit">
+.phone{display:flex}.screen{flex:1 1 auto;width:100%;height:auto;min-height:0}
+.view p{font-size:14px;line-height:1.5}.status span:last-child{display:none}
+.caption{font-size:11px;letter-spacing:.14em;text-align:center;max-width:302px}
+@media(max-width:900px){.view p{font-size:10px;line-height:1.45;margin:7px 0}.caption{font-size:8px;letter-spacing:.1em;max-width:148px}.creative{min-height:150px}.map{height:170px}}
+</style>
